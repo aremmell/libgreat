@@ -5,10 +5,15 @@
  * Provided by ARM as freely-usable reference code.
  */
 
+.cpu cortex-m4
+    .thumb
+
 .equ locked,1
 .equ unlocked,0
 
 .global _lock_mutex
+
+.thumb_func
 _lock_mutex:
     LDR     r1, =locked
 1:  LDREX   r2, [r0]
@@ -26,6 +31,8 @@ _lock_mutex:
 
 
 .global _unlock_mutex
+
+.thumb_func
 _unlock_mutex:
     LDR     r1, =unlocked
     DMB                   // Required before releasing protected resource
