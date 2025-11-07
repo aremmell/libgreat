@@ -1,7 +1,7 @@
 #
 # This file is part of GreatFET
 #
-cmake_minimum_required(VERSION 3.1.3)
+cmake_minimum_required(VERSION 3.5...4.1)
 
 include(cmake/libgreat_prelude.cmake)
 project(libgreat C CXX ASM)
